@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Univer Vídeo</title>
+<meta http-equiv="refresh" content="2;url=https://www.univervideo.com/">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#040b1c;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:24px}h1{font-size:28px;margin:0 0 10px}p{color:#c9d4e8}a{color:#f2c14e;font-weight:bold}</style>
+</head>
+<body>
+<div>
+<h1>UNIVER VÍDEO</h1>
+<p>Abrindo o conteúdo que faz bem…</p>
+<p><a href="https://www.univervideo.com/">Toque aqui se não abrir sozinho</a></p>
+</div>
+<script>
+(function(){
+  var hoje = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  var base = 'https://abacus.jasoncameron.dev/hit/lucasiurdmt-univer-qr/';
+  var opts = {mode:'cors', cache:'no-store', keepalive:true};
+  Promise.allSettled([
+    fetch(base + 'total', opts),
+    fetch(base + 'dia-' + hoje, opts)
+  ]).finally(function(){
+    setTimeout(function(){ location.replace('https://www.univervideo.com/'); }, 150);
+  });
+  // Segurança: redireciona mesmo se o contador falhar/demorar
+  setTimeout(function(){ location.replace('https://www.univervideo.com/'); }, 1800);
+})();
+</script>
+</body>
+</html>

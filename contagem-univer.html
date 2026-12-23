@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contagem do QR — Univer Vídeo</title>
+<style>
+body{margin:0;background:#040b1c;color:#fff;font-family:Arial,sans-serif;padding:28px 18px;text-align:center}
+h1{font-size:24px;letter-spacing:1px}
+.card{background:#0a1730;border:1px solid #1d3260;border-radius:16px;padding:22px;margin:16px auto;max-width:420px}
+.num{font-size:56px;font-weight:bold;color:#f2c14e;line-height:1.1}
+.rot{color:#c9d4e8;font-size:15px}
+table{margin:10px auto;border-collapse:collapse;min-width:280px}
+td{padding:8px 14px;border-bottom:1px solid #1d3260;text-align:left}
+td:last-child{text-align:right;font-weight:bold;color:#f2c14e}
+button{background:#f2c14e;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:bold;cursor:pointer}
+small{color:#8fa3c4;display:block;margin-top:14px}
+</style>
+</head>
+<body>
+<h1>QR CODE DO UNIVER VÍDEO</h1>
+<div class="card"><div class="num" id="hoje">…</div><div class="rot">acessos hoje</div></div>
+<div class="card"><div class="num" id="total">…</div><div class="rot">acessos no total</div></div>
+<div class="card"><div class="rot" style="margin-bottom:8px">Últimos 7 dias</div><table id="dias"></table></div>
+<button onclick="carregar()">Atualizar</button>
+<small>Cada leitura do QR conta 1 acesso. Abrir esta página não conta.</small>
+<script>
+var BASE='https://abacus.jasoncameron.dev/get/lucasiurdmt-univer-qr/';
+function dataSP(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
+function ler(chave){
+  return fetch(BASE+chave,{cache:'no-store'}).then(function(r){
+    if(r.status===404) return 0;
+    if(!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function(j){ return (j && typeof j.value==='number') ? j.value : 0; })
+  .catch(function(){ return '—'; });
+}
+function carregar(){
+  ler('total').then(function(v){document.getElementById('total').textContent=v;});
+  var hoje=new Date();
+  ler('dia-'+dataSP(hoje)).then(function(v){document.getElementById('hoje').textContent=v;});
+  var linhas='';
+  var promessas=[];
+  for(var i=0;i<7;i++){
+    (function(i){
+      var d=new Date(Date.now()-i*86400000);
+      var chave=dataSP(d);
+      var rotulo=d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'short',day:'2-digit',month:'2-digit'});
+      promessas.push(ler('dia-'+chave).then(function(v){
+        return '<tr><td>'+rotulo+(i===0?' (hoje)':'')+'</td><td>'+v+'</td></tr>';
+      }));
+    })(i);
+  }
+  Promise.all(promessas).then(function(rs){document.getElementById('dias').innerHTML=rs.join('');});
+}
+carregar();
+</script>
+</body>
+</html>
