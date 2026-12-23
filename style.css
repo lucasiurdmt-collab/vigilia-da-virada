@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;background:#0b0703;color:#f3e7d3;font-family:"Cormorant Garamond",Georgia,serif;min-height:100svh}
+.bg{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;filter:brightness(.42) saturate(1.05)}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,3,.35),rgba(11,7,3,.88) 70%,#0b0703)}
+main{max-width:860px;margin:0 auto;padding:48px 20px 64px;text-align:center}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;color:#d9b36a;font-family:Cinzel,serif;font-size:13px}
+h1{font-family:Cinzel,serif;font-size:clamp(34px,7vw,58px);line-height:1.12;margin:14px 0 6px;color:#fff3d6;text-shadow:0 3px 24px #000}
+.day{font-family:Cinzel,serif;color:#e8c97e;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(15px,3vw,20px)}
+.rule{width:150px;height:1px;background:linear-gradient(90deg,transparent,#d9b36a,transparent);margin:24px auto;position:relative}
+.rule:after{content:"◆";position:absolute;left:50%;top:-9px;transform:translateX(-50%);color:#d9b36a;font-size:12px}
+.explain{font-size:clamp(21px,4vw,27px);line-height:1.45;max-width:680px;margin:0 auto}
+.video{margin:36px auto 8px;max-width:760px;aspect-ratio:16/9;border:1px solid rgba(217,179,106,.65);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.55);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.video iframe{width:100%;height:100%;border:0}
+.soon{padding:24px}.play{width:74px;height:74px;border:2px solid #d9b36a;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#e8c97e;padding-left:6px}
+.soon p{font-size:22px;margin:4px 0}.soon small{color:#cdbb98;font-size:17px}
+h2{font-family:Cinzel,serif;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#e8c97e;margin:44px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid a{display:block;padding:16px 10px;border:1px solid rgba(217,179,106,.45);border-radius:12px;background:rgba(20,12,4,.72);color:#f3e7d3;text-decoration:none}
+.grid a:hover{border-color:#d9b36a;background:rgba(46,29,8,.85)}
+.grid b{display:block;font-family:Cinzel,serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#e8c97e;margin-bottom:5px}
+.grid span{font-size:18px;line-height:1.2}
+.grid a.current{outline:2px solid #d9b36a}
+footer{margin-top:48px;color:#bfae8d;font-size:17px}
